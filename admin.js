@@ -41,7 +41,12 @@
     items.forEach(item => {
       const code = String(item.country_code || "--").toUpperCase();
       const row = document.createElement("div"); row.className = "country-row";
-      const flag = document.createElement("span"); flag.className = "flag"; flag.textContent = flagEmoji(code);
+      const flag = document.createElement("span"); flag.className = "flag";
+      if (/^[A-Z]{2}$/.test(code)) {
+        const image = document.createElement("img"); image.src = "https://flagcdn.com/32x24/" + code.toLowerCase() + ".png";
+        image.width = 32; image.height = 24; image.alt = code; image.loading = "lazy"; image.referrerPolicy = "no-referrer";
+        image.style.objectFit = "contain"; image.addEventListener("error", () => { flag.textContent = code; }); flag.appendChild(image);
+      } else { flag.textContent = "🌐"; }
       const name = document.createElement("span"); name.className = "country-name";
       name.textContent = countryNames[code] || (code === "--" ? "País não identificado" : code);
       const count = document.createElement("strong"); count.className = "country-count"; count.textContent = number(item.count);
